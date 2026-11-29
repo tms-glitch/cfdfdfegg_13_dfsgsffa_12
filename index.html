@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cập nhật hệ thống // AdultOS 18.0</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,500;0,700;0,800;0,900;1,700&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                        sans: ['"Be Vietnam Pro"', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'brutal': '6px 6px 0px 0px #18181b',
+                        'brutal-sm': '4px 4px 0px 0px #18181b',
+                        'brutal-lg': '10px 10px 0px 0px #18181b',
+                    },
+                    animation: {
+                        'pulse-fast': 'pulse 1s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'marquee-slow': 'marquee 48s linear infinite',
+                        'float': 'float 3s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        marquee: {
+                            '0%': { transform: 'translateX(100%)' },
+                            '100%': { transform: 'translateX(-100%)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-6px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Họa tiết chấm bi tạp chí Gen Z cho nền màn 2 */
+        .bg-polka-cream {
+            background-color: #FFFDF7;
+            background-image: radial-gradient(#d4d4d8 1.5px, transparent 1.5px);
+            background-size: 24px 24px;
+        }
+
+        /* Tạm dừng chữ chạy khi di chuột vào */
+        .ticker-wrap:hover .animate-marquee-slow {
+            animation-play-state: paused;
+        }
+
+        /* Hiệu ứng lật thẻ 3D */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .transform-style-3d {
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .backface-hidden {
+            backface-visibility: hidden;
+        }
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+    </style>
+</head>
+<body class="bg-[#F5F5F7] text-zinc-900 antialiased selection:bg-yellow-300 selection:text-black overflow-x-hidden">
+
+    <!-- ==================== GIAI ĐOẠN 1: MÀN HÌNH CẬP NHẬT HỆ ĐIỀU HÀNH TỐI GIẢN (ADULTOS 18.0) ==================== -->
+    <div id="stage-1" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#F5F5F7] p-4 font-sans">
+        
+        <!-- Hộp thoại cập nhật kiểu Apple / Bank sạch sẽ -->
+        <div class="w-full max-w-md bg-white rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.08)] border border-zinc-200/80 p-6 sm:p-8">
+            
+            <!-- Header hệ thống -->
+            <div class="flex items-center justify-between text-xs text-zinc-400 font-medium mb-6">
+                <span class="flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-blue-600"></span>
+                    System Update
+                </span>
+                <span class="font-mono">Build 18.0.2026</span>
+            </div>
+
+            <!-- Icon hệ thống tối giản -->
+            <div class="mx-auto mb-5 w-16 h-16 rounded-2xl bg-gradient-to-b from-zinc-800 to-zinc-950 text-white flex items-center justify-center shadow-md">
+                <span class="text-xl font-extrabold tracking-tight">18.0</span>
+            </div>
+
+            <!-- Tiêu đề & Mô tả -->
+            <div class="text-center mb-6">
+                <h1 class="text-xl sm:text-2xl font-bold text-zinc-900 tracking-tight mb-1.5">
+                    Cập nhật hệ điều hành AdultOS 18.0
+                </h1>
+                <p class="text-xs sm:text-sm text-zinc-500">
+                    Bản nâng cấp bắt buộc dành cho công dân chính thức bước sang tuổi 18.
+                </p>
+            </div>
+
+            <!-- Thanh tiến trình đứng yên ở 99% -->
+            <div class="mb-6">
+                <div class="flex items-center justify-between text-xs font-semibold mb-2">
+                    <span class="text-zinc-600">Đang chuẩn bị cài đặt hồ sơ trưởng thành...</span>
+                    <span class="font-mono text-blue-600 font-bold">99%</span>
+                </div>
+                <div class="w-full h-2.5 bg-zinc-100 rounded-full overflow-hidden border border-zinc-200/60">
+                    <div class="h-full bg-blue-600 rounded-full transition-all duration-300" style="width: 99%;"></div>
+                </div>
+                <p class="text-[11px] text-amber-600 font-medium mt-2">
+                    Tạm dừng ở 99%: Yêu cầu xác nhận Điều khoản Tuổi Trưởng Thành để hoàn tất.
+                </p>
+            </div>
+
+            <!-- Hộp tóm tắt điều khoản ngắn gọn -->
+            <div class="bg-zinc-50 border border-zinc-200/80 rounded-2xl p-4 mb-5 text-xs text-zinc-600 space-y-2">
+                <p class="font-bold text-zinc-800 uppercase tracking-wider text-[11px]">
+                    Tóm tắt điều khoản sử dụng (v18.0):
+                </p>
+                <ul class="space-y-1.5 list-disc list-inside text-zinc-600 leading-relaxed">
+                    <li>Chính thức tự chịu trách nhiệm trước mọi quyết định của bản thân.</li>
+                    <li>Mở khóa quyền quản lý tài chính cá nhân (và tự lo khi hết tiền).</li>
+                    <li>Cam kết nỗ lực thức dậy đúng giờ, hạn chế thức khuya vô cớ.</li>
+                </ul>
+            </div>
+
+            <!-- Checkbox đồng ý điều khoản -->
+            <label for="agree-terms" class="flex items-start gap-3 p-3 rounded-xl hover:bg-zinc-50 transition cursor-pointer select-none mb-5 border border-transparent hover:border-zinc-200">
+                <input type="checkbox" id="agree-terms" onchange="toggleUpgradeButton()" 
+                    class="mt-0.5 w-4 h-4 rounded border-zinc-300 text-blue-600 focus:ring-blue-500 cursor-pointer">
+                <span class="text-xs sm:text-sm font-medium text-zinc-700 leading-snug">
+                    Tôi đã đọc và đồng ý với <span class="text-blue-600 font-semibold">Điều khoản Tuổi 18</span>
+                </span>
+            </label>
+
+            <!-- Nút Hoàn tất nâng cấp -->
+            <button id="btn-confirm-18" onclick="unlockStage2()" disabled
+                class="w-full py-3.5 px-5 rounded-2xl font-semibold text-sm sm:text-base transition-all duration-200 bg-zinc-200 text-zinc-400 cursor-not-allowed">
+                Hoàn tất nâng cấp (18+)
+            </button>
+
+            <p class="mt-4 text-center text-[11px] text-zinc-400">
+                Lưu ý: Sau khi cập nhật, phiên bản "Trẻ em" sẽ không thể khôi phục.
+            </p>
+        </div>
+    </div>
+
+
+    <!-- ==================== GIAI ĐOẠN 2: GIAO DIỆN TẠP CHÍ GEN Z / NEO-BRUTALISM ==================== -->
+    <div id="stage-2" class="hidden min-h-screen bg-polka-cream text-zinc-900 font-sans pb-28 transition-opacity duration-700 opacity-0">
+        
+        <!-- Top Navbar Neo-Brutalism -->
+        <header class="bg-yellow-400 border-b-[3px] border-zinc-900 sticky top-0 z-30">
+            <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                    <span class="bg-rose-500 text-white font-black px-2.5 py-1 rounded-lg border-2 border-zinc-900 shadow-brutal-sm text-xs uppercase tracking-wider">
+                        ISSUE #18
+                    </span>
+                    <span class="font-black text-sm sm:text-lg tracking-tight uppercase text-zinc-900">
+                        TẠP CHÍ CÔNG DÂN TRƯỞNG THÀNH
+                    </span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="fireConfetti()" class="bg-emerald-400 hover:bg-emerald-300 text-zinc-900 font-extrabold text-xs sm:text-sm px-3.5 py-1.5 rounded-xl border-2 border-zinc-900 shadow-brutal-sm active:translate-x-0.5 active:translate-y-0.5 transition cursor-pointer">
+                        🎉 Bắn pháo giấy
+                    </button>
+                    <button onclick="playBirthdaySong()" class="bg-white hover:bg-zinc-100 text-zinc-900 font-extrabold text-xs sm:text-sm px-3.5 py-1.5 rounded-xl border-2 border-zinc-900 shadow-brutal-sm active:translate-x-0.5 active:translate-y-0.5 transition cursor-pointer">
+                        🎹 Nhạc chuông 18+
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Container chính -->
+        <main class="max-w-5xl mx-auto px-4 pt-8 sm:pt-10 space-y-10">
+
+            <!-- 1. HERO BANNER & THẺ VIP CÔNG DÂN 18+ -->
+            <section class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+                
+                <!-- Cột trái: Lời chào & Ô đổi tên -->
+                <div class="lg:col-span-7 bg-white border-[3px] border-zinc-900 rounded-3xl p-6 sm:p-8 shadow-brutal relative">
+                    <div class="inline-flex items-center gap-2 bg-blue-600 text-white border-2 border-zinc-900 px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wide mb-4 shadow-brutal-sm">
+                        ✨ CHÍNH THỨC KÍCH HOẠT TUỔI 18
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl font-black text-zinc-900 leading-[1.15] mb-4">
+                        HAPPY 18TH BIRTHDAY, <br>
+                        <span id="display-name" class="inline-block bg-yellow-300 px-2.5 py-0.5 mt-1 border-2 border-zinc-900 rounded-xl text-blue-700">
+                            TÂN CÔNG DÂN 18+
+                        </span>
+                    </h1>
+
+                    <p class="text-sm sm:text-base text-zinc-700 font-medium leading-relaxed mb-6">
+                        Chào mừng bạn chính thức tốt nghiệp khóa học "Trẻ em" và nhận tấm vé thông hành vào thế giới người lớn! Hãy hoàn thành bài kiểm định bên dưới để nhận chứng nhận trưởng thành nhé.
+                    </p>
+
+                    <!-- Ô nhập tên nhanh -->
+                    <div class="bg-amber-50 border-2 border-zinc-900 rounded-2xl p-3 flex flex-col sm:flex-row gap-2.5">
+                        <input type="text" id="input-recipient-name" placeholder="Gõ tên nhân vật chính tại đây..." 
+                            class="flex-1 bg-white border-2 border-zinc-900 rounded-xl px-3.5 py-2 text-sm font-bold text-zinc-900 placeholder-zinc-400 focus:outline-none focus:bg-yellow-50">
+                        <button onclick="updateRecipientName()" 
+                            class="bg-rose-500 hover:bg-rose-400 text-white font-extrabold text-sm px-5 py-2 rounded-xl border-2 border-zinc-900 shadow-brutal-sm active:translate-x-0.5 active:translate-y-0.5 transition cursor-pointer shrink-0">
+                            ✏️ Đổi tên trên thẻ
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Cột phải: Thẻ 18+ VIP CARD tương tác lật 2 mặt -->
+                <div class="lg:col-span-5">
+                    <div class="perspective-1000 cursor-pointer group" onclick="flipVipCard()">
+                        <div id="vip-card-inner" class="relative w-full h-[270px] sm:h-[290px] transform-style-3d">
+                            
+                            <!-- MẶT TRƯỚC THẺ -->
+                            <div class="absolute inset-0 backface-hidden bg-gradient-to-br from-blue-600 via-indigo-600 to-violet-700 text-white border-[3px] border-zinc-900 rounded-3xl p-6 shadow-brutal flex flex-col justify-between">
+                                <div class="flex items-start justify-between">
+                                    <div>
+                                        <span class="bg-yellow-400 text-zinc-900 text-[10px] font-black px-2.5 py-0.5 rounded-md border border-zinc-900 uppercase">
+                                            ADULT VIP PASS
+                                        </span>
+                                        <h2 class="text-lg font-black tracking-wide mt-1.5">THẺ CÔNG DÂN 18+</h2>
+                                    </div>
+                                    <!-- Chip EMV giả lập -->
+                                    <div class="w-11 h-8 rounded-lg bg-gradient-to-tr from-amber-300 to-yellow-200 border-2 border-zinc-900 flex items-center justify-center">
+                                        <div class="w-6 h-4 border border-zinc-700/50 rounded-sm"></div>
+                                    </div>
+                                </div>
+
+                                <div class="my-2">
+                                    <p class="text-[11px] text-blue-200 uppercase font-bold tracking-widest">CHỦ SỞ HỮU HỢP PHÁP</p>
+                                    <p id="card-name" class="text-xl sm:text-2xl font-black text-yellow-300 tracking-wide truncate uppercase mt-0.5">
+                                        TÂN CÔNG DÂN 18+
+                                    </p>
+                                </div>
+
+                                <div class="grid grid-cols-2 gap-2 pt-3 border-t border-white/20 text-xs">
+                                    <div>
+                                        <p class="text-[10px] text-blue-200 uppercase">Hạn mức tự do</p>
+                                        <p class="font-extrabold text-emerald-300">VÔ CỰC (100%)</p>
+                                    </div>
+                                    <div class="text-right">
+                                        <p class="text-[10px] text-blue-200 uppercase">Mã số định danh</p>
+                                        <p class="font-mono font-bold">VN-18-2026</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- MẶT SAU THẺ -->
+                            <div class="absolute inset-0 backface-hidden rotate-y-180 bg-rose-500 text-white border-[3px] border-zinc-900 rounded-3xl p-6 shadow-brutal flex flex-col justify-between">
+                                <div class="w-full h-10 bg-zinc-900 -mx-6 px-6 flex items-center justify-end">
+                                    <span class="font-mono text-xs text-yellow-400 font-bold">CVV: 18+</span>
+                                </div>
+                                <div class="space-y-2 text-xs sm:text-sm font-bold">
+                                    <p class="bg-white/20 p-2.5 rounded-xl border border-white/30">
+                                        ✅ Đủ tuổi tự mở tài khoản ngân hàng & ví điện tử chính chủ.
+                                    </p>
+                                    <p class="bg-white/20 p-2.5 rounded-xl border border-white/30">
+                                        ✅ Đủ điều kiện thi bằng lái xe, tạm biệt xe đạp điện.
+                                    </p>
+                                    <p class="bg-yellow-400 text-zinc-900 p-2.5 rounded-xl border-2 border-zinc-900 font-extrabold">
+                                        ⚠️ Lưu ý: Hết quyền dùng thẻ "Cháu nó còn nhỏ"!
+                                    </p>
+                                </div>
+                                <p class="text-[11px] text-center text-rose-100 font-bold">
+                                    (Bấm vào thẻ để lật lại mặt trước)
+                                </p>
+                            </div>
+
+                        </div>
+                    </div>
+                    <p class="text-center text-xs font-bold text-zinc-500 mt-2.5">
+                        👆 Chạm vào thẻ để xem mặt sau đặc quyền
+                    </p>
+                </div>
+            </section>
+
+
+            <!-- 2. BÀI TEST / QUIZ: KIỂM ĐỊNH ĐỘ CHÍN CHẮN TUỔI 18 -->
+            <section id="quiz-section" class="bg-white border-[3px] border-zinc-900 rounded-3xl p-6 sm:p-9 shadow-brutal">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b-[3px] border-zinc-900 pb-5 mb-6">
+                    <div>
+                        <span class="inline-block bg-emerald-400 text-zinc-900 text-xs font-black px-3 py-1 rounded-lg border-2 border-zinc-900 uppercase mb-1.5">
+                            BÀI TEST BẮT BUỘC
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-black text-zinc-900">
+                            🧠 KIỂM ĐỊNH ĐỘ CHÍN CHẮN TUỔI 18
+                        </h2>
+                    </div>
+                    <div id="quiz-counter" class="bg-yellow-300 border-2 border-zinc-900 px-4 py-1.5 rounded-xl font-black text-sm shadow-brutal-sm">
+                        Câu 1 / 5
+                    </div>
+                </div>
+
+                <!-- Thanh tiến trình (Progress Bar) -->
+                <div class="w-full h-5 bg-zinc-200 border-2 border-zinc-900 rounded-full overflow-hidden mb-7 p-0.5">
+                    <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-blue-600 to-emerald-400 rounded-full transition-all duration-500" style="width: 20%;"></div>
+                </div>
+
+                <!-- Khu vực hiển thị câu hỏi -->
+                <div id="quiz-question-box">
+                    <h3 id="question-text" class="text-lg sm:text-2xl font-extrabold text-zinc-900 mb-5 leading-snug">
+                        Đang tải câu hỏi...
+                    </h3>
+
+                    <!-- Danh sách đáp án -->
+                    <div id="options-container" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <!-- Các nút đáp án sẽ được render bằng JS -->
+                    </div>
+
+                    <!-- Phản hồi vui nhộn ngay sau khi chọn đáp án -->
+                    <div id="option-feedback" class="hidden mt-5 p-4 rounded-2xl bg-amber-100 border-2 border-zinc-900 text-zinc-900 font-bold text-sm flex items-center justify-between gap-4">
+                        <span id="feedback-text"></span>
+                        <button onclick="nextQuestion()" class="bg-blue-600 hover:bg-blue-500 text-white font-extrabold px-4 py-2 rounded-xl border-2 border-zinc-900 shadow-brutal-sm shrink-0 cursor-pointer">
+                            Tiếp theo ➡️
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Khu vực hiển thị kết quả Chứng nhận Trưởng Thành (ẩn cho đến khi làm xong) -->
+                <div id="quiz-result-box" class="hidden text-center py-4">
+                    <div class="inline-block bg-yellow-400 border-[3px] border-zinc-900 rounded-2xl px-6 py-2 shadow-brutal-sm mb-4">
+                        <span class="text-xs font-black uppercase tracking-widest text-zinc-900">CHỨNG NHẬN CHÍNH THỨC</span>
+                    </div>
+
+                    <div class="max-w-2xl mx-auto bg-gradient-to-br from-emerald-100 via-yellow-50 to-rose-100 border-[3px] border-zinc-900 rounded-3xl p-6 sm:p-8 shadow-brutal mb-6">
+                        <p class="text-sm font-extrabold text-zinc-600 uppercase">CHỈ SỐ CHÍN CHẮN CỦA BẠN ĐẠT</p>
+                        <div id="result-score" class="text-5xl sm:text-7xl font-black text-blue-600 my-2 drop-shadow-[3px_3px_0px_#18181b]">
+                            85%
+                        </div>
+                        <div id="result-badge" class="inline-block bg-rose-500 text-white font-black text-base sm:text-xl px-5 py-2 rounded-2xl border-2 border-zinc-900 shadow-brutal-sm mb-5">
+                            "NGƯỜI LỚN TẬP SỰ HỆ TÂM LINH"
+                        </div>
+                        
+                        <p id="result-description" class="text-sm sm:text-base text-zinc-800 font-semibold leading-relaxed mb-5">
+                            Lời nhận xét...
+                        </p>
+
+                        <div class="bg-white border-2 border-zinc-900 rounded-2xl p-4 text-left">
+                            <p class="text-xs font-black text-blue-600 uppercase mb-1">💌 LỜI CHÚC SINH NHẬT TUỔI 18:</p>
+                            <p class="text-sm text-zinc-800 font-bold leading-relaxed">
+                                Chúc mừng bạn chính thức bước sang tuổi 18! Dù điểm số trưởng thành có là bao nhiêu, mong bạn luôn giữ được sự nhiệt huyết, dám thử thách bản thân, tiền bạc rủng rỉnh và luôn bình an, hạnh phúc trên mọi chặng đường sắp tới!
+                            </p>
+                        </div>
+                    </div>
+
+                    <button onclick="resetQuiz()" class="bg-white hover:bg-zinc-100 text-zinc-900 font-extrabold text-sm px-5 py-2.5 rounded-xl border-2 border-zinc-900 shadow-brutal-sm cursor-pointer">
+                        🔄 Làm lại bài kiểm định
+                    </button>
+                </div>
+            </section>
+
+
+            <!-- 3. WIDGET NHẠC SPOTIFY: "18" - ONE DIRECTION Ở CUỐI TRANG -->
+            <section class="bg-blue-600 border-[3px] border-zinc-900 rounded-3xl p-6 sm:p-8 shadow-brutal text-white">
+                <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mb-5">
+                    <div>
+                        <span class="inline-flex items-center gap-1.5 bg-emerald-400 text-zinc-900 text-xs font-black px-3 py-1 rounded-lg border-2 border-zinc-900 uppercase mb-2">
+                            🎧 OFFICIAL SOUNDTRACK
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-black text-yellow-300 tracking-tight">
+                            BẢN NHẠC CHỦ ĐỀ TUỔI 18
+                        </h2>
+                        <p class="text-sm sm:text-base text-blue-100 font-medium mt-1">
+                            Đã hoàn tất thủ tục trưởng thành! Bấm Play để nghe giai điệu dành riêng cho tuổi 18 của bạn:
+                        </p>
+                    </div>
+
+                    <a href="https://open.spotify.com/track/3JjnGLK8IxkNLvo8g30wLA" target="_blank" rel="noopener noreferrer"
+                        class="bg-yellow-400 hover:bg-yellow-300 text-zinc-900 font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl border-2 border-zinc-900 shadow-brutal-sm shrink-0 transition">
+                        ↗️ Mở trên App Spotify
+                    </a>
+                </div>
+
+                <!-- Khung nhúng Spotify Embed chính xác bài "18" - One Direction -->
+                <div class="bg-zinc-900 p-2 rounded-2xl border-[3px] border-zinc-900 shadow-brutal-sm">
+                    <iframe style="border-radius:12px" 
+                        src="https://open.spotify.com/embed/track/3JjnGLK8IxkNLvo8g30wLA?utm_source=generator" 
+                        width="100%" 
+                        height="152" 
+                        frameBorder="0" 
+                        allowfullscreen="" 
+                        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
+                        loading="lazy">
+                    </iframe>
+                </div>
+            </section>
+
+        </main>
+
+
+        <!-- ==================== 4. THANH CHỮ CHẠY THỜI SỰ CHẬM RÃI DƯỚI ĐÁY ==================== -->
+        <div class="fixed bottom-0 left-0 right-0 z-40 bg-yellow-300 text-zinc-900 border-t-[3px] border-zinc-900 flex items-center h-12 sm:h-14">
+            <!-- Nhãn cố định bên trái -->
+            <div class="bg-blue-600 text-white h-full px-3 sm:px-5 flex items-center justify-center shrink-0 z-10 border-r-[3px] border-zinc-900">
+                <span class="font-black text-xs sm:text-sm tracking-wider uppercase whitespace-nowrap flex items-center gap-2">
+                    <span class="inline-block w-2.5 h-2.5 bg-yellow-300 rounded-full animate-ping"></span>
+                    BẢN TIN 18+
+                </span>
+            </div>
+
+            <!-- Vùng chữ chạy chậm rãi (48s/vòng) -->
+            <div class="ticker-wrap flex-1 overflow-hidden relative h-full flex items-center bg-yellow-300">
+                <div id="news-ticker-text" class="animate-marquee-slow whitespace-nowrap font-extrabold text-xs sm:text-sm text-zinc-900 tracking-wide">
+                    📰 TIN CHÍNH THỨC: Một công dân vừa chính thức gia nhập hội người lớn 18+, mở khóa đặc quyền làm thẻ ngân hàng chính chủ và thi bằng lái xe ••• 💸 GÓC TÀI CHÍNH: Tuy đã có quyền tự quản lý ví tiền nhưng nguồn thu nhập chính vẫn đến từ nhà tài trợ Bố & Mẹ ••• 🎂 DỰ BÁO TUỔI 18: Nắng đẹp rực rỡ, nhiều cơ hội mới, ít muộn phiền và ngập tràn quà sinh nhật ••• 🎉 CHÚC MỪNG SINH NHẬT TUỔI 18 RỰC RỠ NHẤT!
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // ==================== 1. ÂM THANH WEB AUDIO API ====================
+        let audioCtx = null;
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        window.playBirthdaySong = function() {
+            try {
+                initAudio();
+                const notes = [
+                    { f: 261.63, d: 0.25 }, { f: 261.63, d: 0.25 }, { f: 293.66, d: 0.5 },
+                    { f: 261.63, d: 0.5 },  { f: 349.23, d: 0.5 },  { f: 329.63, d: 1.0 },
+                    { f: 261.63, d: 0.25 }, { f: 261.63, d: 0.25 }, { f: 293.66, d: 0.5 },
+                    { f: 261.63, d: 0.5 },  { f: 392.00, d: 0.5 },  { f: 349.23, d: 1.0 }
+                ];
+                let time = audioCtx.currentTime + 0.05;
+                notes.forEach(note => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(note.f, time);
+                    gain.gain.setValueAtTime(0.15, time);
+                    gain.gain.exponentialRampToValueAtTime(0.001, time + note.d);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(time);
+                    osc.stop(time + note.d * 0.95);
+                    time += note.d;
+                });
+            } catch (e) {
+                console.warn('Audio playback skipped:', e);
+            }
+        };
+
+        // ==================== 2. LOGIC MÀN 1: XÁC NHẬN ĐIỀU KHOẢN ADULTOS 18.0 ====================
+        window.toggleUpgradeButton = function() {
+            const checkbox = document.getElementById('agree-terms');
+            const btn = document.getElementById('btn-confirm-18');
+            if (!checkbox || !btn) return;
+            
+            if (checkbox.checked) {
+                btn.disabled = false;
+                btn.className = "w-full py-3.5 px-5 rounded-2xl font-semibold text-sm sm:text-base transition-all duration-200 bg-blue-600 hover:bg-blue-700 text-white shadow-md hover:shadow-lg active:scale-[0.99] cursor-pointer";
+            } else {
+                btn.disabled = true;
+                btn.className = "w-full py-3.5 px-5 rounded-2xl font-semibold text-sm sm:text-base transition-all duration-200 bg-zinc-200 text-zinc-400 cursor-not-allowed";
+            }
+        };
+
+        // Mở khóa sang Giai đoạn 2
+        window.unlockStage2 = function() {
+            const checkbox = document.getElementById('agree-terms');
+            if (!checkbox || !checkbox.checked) return;
+
+            document.title = "🎉 HAPPY 18TH BIRTHDAY! // TẠP CHÍ CÔNG DÂN TRƯỞNG THÀNH";
+            document.getElementById('stage-1').classList.add('hidden');
+            const stage2 = document.getElementById('stage-2');
+            stage2.classList.remove('hidden');
+            setTimeout(() => {
+                stage2.classList.remove('opacity-0');
+                stage2.classList.add('opacity-100');
+            }, 40);
+
+            window.fireConfetti();
+            window.playBirthdaySong();
+        };
+
+        window.fireConfetti = function() {
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 90,
+                    spread: 75,
+                    origin: { y: 0.6 },
+                    colors: ['#facc15', '#2563eb', '#f43f5e', '#34d399']
+                });
+            }
+        };
+
+        // ==================== 3. TƯƠNG TÁC THẺ VIP & ĐỔI TÊN ====================
+        let isCardFlipped = false;
+        window.flipVipCard = function() {
+            isCardFlipped = !isCardFlipped;
+            const inner = document.getElementById('vip-card-inner');
+            if (inner) {
+                inner.classList.toggle('rotate-y-180', isCardFlipped);
+            }
+        };
+
+        window.updateRecipientName = function() {
+            const input = document.getElementById('input-recipient-name');
+            const name = input ? input.value.trim() : '';
+            if (!name) return;
+
+            const upperName = name.toUpperCase();
+            const displayName = document.getElementById('display-name');
+            const cardName = document.getElementById('card-name');
+            if (displayName) displayName.textContent = upperName;
+            if (cardName) cardName.textContent = upperName;
+            
+            const ticker = document.getElementById('news-ticker-text');
+            if (ticker) {
+                ticker.textContent = `📰 TIN CHÍNH THỨC: Công dân ${upperName} vừa chính thức gia nhập hội người lớn 18+, mở khóa đặc quyền làm thẻ ngân hàng chính chủ và thi bằng lái xe ••• 💸 GÓC TÀI CHÍNH: Tuy đã có quyền tự quản lý ví tiền nhưng nguồn thu nhập chính vẫn đến từ nhà tài trợ Bố & Mẹ ••• 🎂 DỰ BÁO TUỔI 18: Nắng đẹp rực rỡ, nhiều cơ hội mới, ít muộn phiền và ngập tràn quà sinh nhật ••• 🎉 CHÚC MỪNG SINH NHẬT ${upperName} TUỔI 18 RỰC RỠ NHẤT!`;
+            }
+            window.fireConfetti();
+        };
+
+        // ==================== 4. LOGIC BÀI QUIZ KIỂM ĐỊNH ĐỘ CHÍN CHẮN ====================
+        const quizData = [
+            {
+                q: "Câu 1: Ngày đầu tiên chính thức 18 tuổi, tài khoản ngân hàng của bạn có 500k. Bạn sẽ làm gì?",
+                options: [
+                    { text: "Chốt đơn ngay món đồ trong giỏ hàng từ tháng trước", score: 10, reply: "Chuẩn bài! Tiền không mất đi, nó chỉ chuyển từ ví sang shipper." },
+                    { text: "Chia làm 3 quỹ tiết kiệm, đầu tư và chi tiêu", score: 25, reply: "Woa, tư duy tài chính đỉnh cao! Warren Buffett gọi bằng sư phụ." },
+                    { text: "Khao người gửi link này một chầu trà sữa lấy vía", score: 30, reply: "Điểm tối đa! Hành động cực kỳ sáng suốt và giàu tình cảm." },
+                    { text: "Gửi ngược lại cho mẹ giữ hộ cho chắc ăn", score: 15, reply: "An toàn tuyệt đối, nhưng cẩn thận mẹ quên mật khẩu nhé!" }
+                ]
+            },
+            {
+                q: "Câu 2: Khi đồng hồ điểm 7:00 sáng mà không có tiếng mẹ gọi dậy, phản ứng của bạn là?",
+                options: [
+                    { text: "Tự bật dậy như lò xo, gấp chăn màn gọn gàng", score: 25, reply: "Tác phong chuẩn công dân gương mẫu tuổi 18!" },
+                    { text: "Tắt báo thức và tự nhủ: 'Ngủ thêm 5 phút nữa thôi'", score: 15, reply: "5 phút của người trưởng thành thường kéo dài 2 tiếng..." },
+                    { text: "Mở mắt kiểm tra thông báo điện thoại trước rồi tính", score: 15, reply: "Thủ tục check-in buổi sáng quen thuộc của Gen Z." },
+                    { text: "Hôm nay sinh nhật mà, ngủ nướng là đặc quyền!", score: 20, reply: "Hợp lý! Hôm nay bạn là nhân vật chính nên được ưu tiên." }
+                ]
+            },
+            {
+                q: "Câu 3: Khi đi khám bệnh hoặc làm thủ tục hành chính một mình, bạn cảm thấy thế nào?",
+                options: [
+                    { text: "Tự tin điền giấy tờ rẹt rẹt, hỏi đường nhân viên cực mượt", score: 25, reply: "Đỉnh! Bạn đã thực sự sẵn sàng bước ra đời rồi đấy." },
+                    { text: "Hơi rén nhẹ nhưng vẫn cố tỏ ra mình ổn", score: 20, reply: "Ai lần đầu làm người lớn cũng đều phải diễn sâu như vậy cả!" },
+                    { text: "Gọi điện thoại cầu cứu người thân ở từng quầy thủ tục", score: 15, reply: "Có sự trợ giúp từ tổng đài gia đình là quá yên tâm rồi." },
+                    { text: "Lên mạng tra Google từng bước trước khi bước chân ra cửa", score: 20, reply: "Sự chuẩn bị kỹ lưỡng của một người trưởng thành hệ hướng nội." }
+                ]
+            },
+            {
+                q: "Câu 4: Điều gì khiến bạn nhận ra mình thực sự đã bước sang tuổi 18?",
+                options: [
+                    { text: "Bắt đầu quan tâm đến giá xăng, tiền điện và khuyến mãi", score: 25, reply: "Chúc mừng, radar kinh tế của người trưởng thành đã kích hoạt!" },
+                    { text: "Thấy mấy em cấp 2 gọi mình bằng 'cô / chú'", score: 15, reply: "Một cú chạm nhẹ vào lòng tự trọng nhưng rất thực tế." },
+                    { text: "Đủ tuổi đi bầu cử, thi bằng lái và tự quyết định tương lai", score: 25, reply: "Quá ngầu! Cánh cửa tự do và trách nhiệm đã mở rộng." },
+                    { text: "Thức khuya một chút là sáng hôm sau thấy hơi đau lưng", score: 15, reply: "Dấu hiệu nhận biết kinh điển của cột sống tuổi 18+." }
+                ]
+            },
+            {
+                q: "Câu 5: Mục tiêu lớn nhất của bạn trong năm đầu tiên làm 'người lớn' là gì?",
+                options: [
+                    { text: "Học tập / làm việc thật tốt để tự chủ tài chính", score: 25, reply: "Chúc mục tiêu sớm thành hiện thực, tiền vào như nước!" },
+                    { text: "Thi đỗ bằng lái xe ngay trong lần đầu tiên", score: 20, reply: "Chúc bạn tay lái lụa, tự tin vi vu khắp mọi nẻo đường!" },
+                    { text: "Giữ sức khỏe tốt, ngủ sớm hơn và bớt lo âu", score: 25, reply: "Sức khỏe là vốn quý nhất của tuổi 18, quá chuẩn luôn!" },
+                    { text: "Trải nghiệm thật nhiều điều mới mẻ cùng hội bạn thân", score: 20, reply: "Tuổi 18 chỉ có một lần, hãy tận hưởng thật rực rỡ nhé!" }
+                ]
+            }
+        ];
+
+        let currentQIndex = 0;
+        let totalScore = 0;
+        let hasAnsweredCurrent = false;
+
+        function renderQuestion() {
+            const qObj = quizData[currentQIndex];
+            const counterEl = document.getElementById('quiz-counter');
+            const progressEl = document.getElementById('quiz-progress-bar');
+            const qTextEl = document.getElementById('question-text');
+            const optionsContainer = document.getElementById('options-container');
+            const feedbackBox = document.getElementById('option-feedback');
+
+            if (!qObj || !optionsContainer) return;
+
+            hasAnsweredCurrent = false;
+            counterEl.textContent = `Câu ${currentQIndex + 1} / ${quizData.length}`;
+            progressEl.style.width = `${((currentQIndex + 1) / quizData.length) * 100}%`;
+            qTextEl.textContent = qObj.q;
+            feedbackBox.classList.add('hidden');
+
+            optionsContainer.innerHTML = '';
+            qObj.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = "text-left p-4 rounded-2xl border-2 border-zinc-900 bg-zinc-50 hover:bg-yellow-200 font-bold text-sm sm:text-base text-zinc-900 shadow-brutal-sm transition cursor-pointer";
+                btn.textContent = `${String.fromCharCode(65 + idx)}. ${opt.text}`;
+                btn.onclick = () => selectOption(btn, opt);
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function selectOption(selectedBtn, opt) {
+            if (hasAnsweredCurrent) return;
+            hasAnsweredCurrent = true;
+            totalScore += opt.score;
+
+            const allBtns = document.querySelectorAll('#options-container button');
+            allBtns.forEach(b => {
+                b.disabled = true;
+                b.classList.remove('hover:bg-yellow-200');
+                b.classList.add('opacity-60');
+            });
+
+            selectedBtn.classList.remove('opacity-60', 'bg-zinc-50');
+            selectedBtn.classList.add('bg-emerald-300', 'ring-2', 'ring-zinc-900');
+
+            document.getElementById('feedback-text').textContent = `💡 ${opt.reply}`;
+            document.getElementById('option-feedback').classList.remove('hidden');
+        }
+
+        window.nextQuestion = function() {
+            currentQIndex++;
+            if (currentQIndex < quizData.length) {
+                renderQuestion();
+            } else {
+                showQuizResult();
+            }
+        };
+
+        function showQuizResult() {
+            document.getElementById('quiz-question-box').classList.add('hidden');
+            const resultBox = document.getElementById('quiz-result-box');
+            resultBox.classList.remove('hidden');
+
+            const percentage = Math.min(100, Math.round((totalScore / 130) * 100));
+            document.getElementById('result-score').textContent = `${percentage}%`;
+
+            let badge = "";
+            let desc = "";
+            if (percentage >= 85) {
+                badge = '"CHIẾN THẦN TRƯỞNG THÀNH CHÍNH HIỆU"';
+                desc = "Bạn sở hữu tư duy cực kỳ vững vàng, tự lập và sẵn sàng chinh phục mọi thử thách của tuổi 18!";
+            } else if (percentage >= 70) {
+                badge = '"NGƯỜI LỚN TẬP SỰ HỆ TÂM LINH"';
+                desc = "Bạn đã nắm vững các kỹ năng sinh tồn cơ bản của tuổi 18, vừa đủ chín chắn nhưng vẫn giữ được nét vô tư đáng yêu!";
+            } else {
+                badge = '"EM BÉ KHỔNG LỒ MỚI NHÚ 18+"';
+                desc = "Dù đã 18 tuổi trên giấy tờ nhưng tâm hồn bạn vẫn cực kỳ tươi trẻ. Cứ từ từ tận hưởng hành trình lớn lên nhé!";
+            }
+
+            document.getElementById('result-badge').textContent = badge;
+            document.getElementById('result-description').textContent = desc;
+            window.fireConfetti();
+        }
+
+        window.resetQuiz = function() {
+            currentQIndex = 0;
+            totalScore = 0;
+            document.getElementById('quiz-result-box').classList.add('hidden');
+            document.getElementById('quiz-question-box').classList.remove('hidden');
+            renderQuestion();
+        };
+
+        // Khởi tạo khi tải trang & hỗ trợ tham số ?name= trên URL
+        window.addEventListener('DOMContentLoaded', () => {
+            renderQuestion();
+            window.toggleUpgradeButton();
+
+            const urlParams = new URLSearchParams(window.location.search);
+            const paramName = urlParams.get('name');
+            if (paramName && paramName.trim()) {
+                const input = document.getElementById('input-recipient-name');
+                if (input) input.value = paramName.trim();
+                window.updateRecipientName();
+            }
+        });
+    </script>
+</body>
+</html>
